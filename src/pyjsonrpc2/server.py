@@ -17,7 +17,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 from weakref import WeakKeyDictionary
 
-from orjson import Fragment, loads
+from meteorjson import Fragment, loads
 
 from ._common import _ID_TYPES, _SENTINEL, JsonRpcError, _bind_dumps
 
@@ -92,7 +92,7 @@ def rpc_method(
 
     def decorator(f: F, /) -> F:
         try:
-            f.__rpc__ = name  # type: ignore[attr-defined]
+            f.__rpc__ = name  # ty: ignore[missing-attribute]
         except AttributeError as e:
             msg = "Could not set the __rpc__ magic attribute"
             raise AttributeError(msg) from e
@@ -173,8 +173,8 @@ class JsonRpcServer:
         Args:
             methods: Mapping of RPC method names to the callables to register.
                 This path does not read the name set by `rpc_method` on the callables.
-            dumps_kwargs: Extra keyword arguments for `orjson.dumps()`, such as
-                `{"option": orjson.OPT_INDENT_2}`.
+            dumps_kwargs: Extra keyword arguments for `meteorjson.dumps()`, such as
+                `{"option": meteorjson.OPT_INDENT_2}`.
 
         Raises:
             ValueError: If `methods` holds a callable that the server cannot use
@@ -261,7 +261,7 @@ class JsonRpcServer:
                 the method (objects that are not callable, coroutines, async generators,
                 generators).
         """
-        name = name or getattr(method, "__rpc__", None) or method.__name__
+        name = name or getattr(method, "__rpc__", None) or method.__name__  # ty: ignore[missing-attribute]
         _reject_unusable({name: method})
         with self._lock:
             if name in self._methods:

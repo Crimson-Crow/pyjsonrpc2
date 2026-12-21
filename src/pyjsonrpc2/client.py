@@ -17,7 +17,7 @@ from itertools import count
 from threading import Lock
 from typing import TYPE_CHECKING, Any
 
-from orjson import loads
+from meteorjson import loads
 
 from ._common import _ID_TYPES, _SENTINEL, JsonRpcError, _bind_dumps
 
@@ -227,8 +227,8 @@ class JsonRpcClient:
                 at a time. Each id must be JSON serializable and unique for the life of
                 the client. An id must never be `None`, because a null id marks a
                 response that belongs to no request. Defaults to `itertools.count(1)`.
-            dumps_kwargs: Extra keyword arguments for `orjson.dumps()`, such as
-                `{"option": orjson.OPT_INDENT_2}`. The client reads them only here.
+            dumps_kwargs: Extra keyword arguments for `meteorjson.dumps()`, such as
+                `{"option": meteorjson.OPT_INDENT_2}`. The client reads them only here.
         """
         self._ids: Iterator[_Id] = count(1) if id_iterator is None else id_iterator
         self._dumps = _bind_dumps(dumps_kwargs)

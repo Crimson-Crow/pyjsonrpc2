@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import Any, NoReturn
 
-from orjson import dumps
+from meteorjson import dumps
 
 from pyjsonrpc2.server import JsonRpcError, JsonRpcServer, rpc_method
 
@@ -56,7 +56,7 @@ def _request(method: str, params: Any = None, id: Any = 1) -> dict[str, Any]:  #
     return request
 
 
-# A payload big enough for orjson to dominate the measurement, which is what
+# A payload big enough for meteorjson to dominate the measurement, which is what
 # makes it the counterweight to the small requests around it.
 _BIG_VALUE = [
     {"index": i, "name": f"item-{i}", "tags": ["a", "b", "c"]} for i in range(1000)

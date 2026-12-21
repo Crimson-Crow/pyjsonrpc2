@@ -10,7 +10,7 @@ from enum import Enum, auto
 from functools import partial
 from typing import TYPE_CHECKING, Any, TypeAlias
 
-from orjson import dumps
+from meteorjson import dumps
 
 
 class _Sentinel(Enum):
@@ -20,7 +20,7 @@ class _Sentinel(Enum):
 _SENTINEL = _Sentinel.SENTINEL
 # Test membership with `type(x) in ...`, not with `isinstance`. The exact-type test
 # rejects `bool`, where `isinstance` needs a guard of its own. The test is correct only
-# for the exact types that `orjson.loads` gives. Never use it on a value that a caller
+# for the exact types that `meteorjson.loads` gives. Never use it on a value that a caller
 # supplies directly.
 _ID_TYPES = frozenset({str, int, float, type(None)})
 
@@ -83,7 +83,7 @@ class JsonRpcError(Exception):
 def _bind_dumps(dumps_kwargs: dict[str, Any] | None) -> Callable[[Any], bytes]:
     """Bind the encoder once, before any encoding.
 
-    Returns `orjson.dumps` itself when there is nothing to bind, so that the usual case
+    Returns `meteorjson.dumps` itself when there is nothing to bind, so that the usual case
     has no wrapper. The cost is that this function reads `dumps_kwargs` only once. A
     change to that dict afterwards has no effect.
     """

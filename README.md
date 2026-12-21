@@ -13,7 +13,7 @@ A correct, transport-agnostic Python implementation of the JSON-RPC 2.0 protocol
 - Works over any transport: the library does no I/O
 - Works from several threads: the client is thread safe, and the server is thread safe when your registered methods are also thread safe
 - Accepts JSON input as `str`, `bytes`, `bytearray` or `memoryview`
-- Declares complete type hints (passes `pyrefly` on the `strict` preset)
+- Declares complete type hints (passes `ty check`)
 - Covers every line with unit tests
 - Follows [semantic versioning](https://semver.org/)
 
@@ -215,12 +215,12 @@ server.call(
 # b'[{"jsonrpc":"2.0","id":3,"result":3},{"jsonrpc":"2.0","id":4,"result":1}]'
 ```
 
-`dumps_kwargs` gives extra keyword arguments to `orjson.dumps()`.
+`dumps_kwargs` gives extra keyword arguments to `meteorjson.dumps()`.
 
 ```python
-import orjson
+import meteorjson
 
-server = JsonRpcServer(dumps_kwargs={"option": orjson.OPT_INDENT_2})
+server = JsonRpcServer(dumps_kwargs={"option": meteorjson.OPT_INDENT_2})
 ```
 
 ### Client

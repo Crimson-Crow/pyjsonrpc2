@@ -40,7 +40,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 import pyperf
-from orjson import dumps
+from meteorjson import dumps
 
 from pyjsonrpc2.client import InvalidResponseError, JsonRpcClient
 
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
 # the cost of the log record, which a caller also pays, and removes the I/O.
 logging.getLogger("pyjsonrpc2.client").addHandler(logging.NullHandler())
 
-# A payload big enough for orjson to dominate the measurement, which is what makes it
+# A payload big enough for meteorjson to dominate the measurement, which is what makes it
 # the counterweight to the small requests around it.
 _BIG_VALUE = [
     {"index": i, "name": f"item-{i}", "tags": ["a", "b", "c"]} for i in range(1000)

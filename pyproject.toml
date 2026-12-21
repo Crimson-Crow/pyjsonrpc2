@@ -1,10 +1,10 @@
 [build-system]
 build-backend = "uv_build"
-requires = [ "uv_build>=0.13,<0.14" ]
+requires = [ "uv_build>=0.14,<0.15" ]
 
 [project]
 name = "pyjsonrpc2"
-version = "3.0.1"
+version = "4.0.0"
 description = "A correct, transport-agnostic Python implementation of the JSON-RPC 2.0 protocol."
 readme = "README.md"
 keywords = [ "client", "json", "json-rpc", "jsonrpc", "rpc", "server" ]
@@ -24,7 +24,7 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
   "Typing :: Typed",
 ]
-dependencies = [ "orjson>=3.9" ]
+dependencies = [ "meteorjson>=3.13" ]
 urls."Bug Reports" = "https://github.com/Crimson-Crow/pyjsonrpc2/issues"
 urls.Homepage = "https://github.com/Crimson-Crow/pyjsonrpc2"
 urls.Source = "https://github.com/Crimson-Crow/pyjsonrpc2"
@@ -65,12 +65,8 @@ ignore = [
 per-file-ignores."examples/*" = [ "ANN", "EM", "ERA001", "INP001", "T201", "TRY003" ]
 pydocstyle.convention = "google"
 
-[tool.pyrefly]
-project-includes = [ "src", "tests" ]
-python-version = "3.11"
-preset = "strict"
-# `typing.override` is 3.12+
-errors.missing-override-decorator = false
+[tool.ty.src]
+include = [ "src", "tests" ]
 
 [tool.coverage]
 run.branch = true
